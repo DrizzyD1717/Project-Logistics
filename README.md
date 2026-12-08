@@ -30,7 +30,13 @@ cp .env.example .env             # Windows cmd: copy .env.example .env
 uvicorn app.main:app --reload --port 8000
 ```
 
-Check it: http://localhost:8000/api/health and http://localhost:8000/docs
+Load sample Lagos data (1 depot, 6 vehicles, 14 orders for today):
+
+```bash
+python -m app.seed
+```
+
+Check it: http://localhost:8000/docs (try the endpoints there)
 
 Run tests (in a second terminal, same folder, venv active):
 
@@ -47,7 +53,15 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. You should see the API and Database both marked green.
+Open http://localhost:3000. If you loaded the sample data, you will see the Overview with the delivery-window board.
+
+## Changing the database structure
+
+Tables are created automatically when the API starts. When a later slice changes a table, the old `dispatch.db` no longer matches. During development, wipe and reload with:
+
+```bash
+python -m app.seed --reset
+```
 
 ## Using PostgreSQL instead (optional)
 
